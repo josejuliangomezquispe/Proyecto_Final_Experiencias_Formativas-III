@@ -1,0 +1,45 @@
+body{
+	background-color: cadetblue;
+}
+
+.edit{
+	border-radius: 10px;
+	width:30%;
+	margin-left: 40px;
+	display: block;
+	margin-right: 40px;
+}
+
+
+button{
+	display: flex;
+	margin: 0 auto;
+	width: 100%;
+}
+input{
+	width: 20%;
+}
+label{
+	
+	text-align: center;
+	display: block;
+}
+
+.form-group{
+	width: 95%;
+		margin: 0 auto;
+}
+.form-row{
+	width: 95%;
+		margin: 0 auto;
+}
+
+.list{
+	display: block;
+	width:64%; 
+
+}
+#editar{
+		display: block;
+		margin: 0 auto;
+}

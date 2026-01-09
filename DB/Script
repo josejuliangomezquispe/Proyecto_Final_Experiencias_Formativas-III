@@ -1,0 +1,58 @@
+CREATE DATABASE DB_ALMACEN;
+USE DB_ALMACEN;
+
+CREATE TABLE TB_EMPLEADO(
+COD_EMPLEADO INT PRIMARY KEY AUTO_INCREMENT,
+NOM_EMPLEADO VARCHAR(30),
+APE_EMPLEADO VARCHAR(30), 
+LOGIN_EMPLEADO VARCHAR(30),
+CLAVE_EMPLEADO VARCHAR (20));
+
+INSERT INTO TB_EMPLEADO VALUES (1, 'Carlos', 'Paredes', 'carlop', '123');
+INSERT INTO TB_EMPLEADO VALUES (2, 'Julian', 'Gomez', 'juang', '654');
+
+CREATE TABLE TB_MARCA
+(
+  id_mar int not null primary key,
+  nom_mar VARCHAR(50) NOT NULL,
+  ruc CHAR(11) NOT NULL UNIQUE
+);
+
+
+INSERT INTO TB_MARCA VALUES
+(1,'SAMSUNG','10711970172'),
+(2,'MICRONICS','43213470100'),
+(3,'LOGITECH','09876543625'),
+(4,'LG','23456733846'),
+(5,'LENOVO','16352473645');
+
+CREATE TABLE TB_PRODUCTOS
+(
+    id_prod INT PRIMARY KEY AUTO_INCREMENT,
+    nom_prod VARCHAR(60) NOT NULL,
+    des_prod VARCHAR(100) NOT NULL,
+    stock_prod INT NOT NULL,
+    precio DOUBLE NOT NULL,
+    id_mar int REFERENCES TB_MARCA
+);
+
+INSERT INTO TB_PRODUCTOS VALUES
+(1,'Galaxy Tab S9+','512GB,12GB ,Wi-FiTeclado incluidoGraphite',50, 4699.00, 1),
+(2,'Galaxy Tab S9 Ultra','512GB ,12GB ,Wi-FiTeclado incluidoGraphite',20,5599.00, 1),
+(3,'Galaxy Z Fold5','512GB, 12GBIcy Blue',15, 7999.00, 1),
+
+(4,'Teclado Multimedia Antiderrame Teclas Elevadas',' Sistema Waterproof.,Conexión USB,Base Antideslizante',50, 29.90, 2),
+(5,'Teclado Mecánico RGB 87Teclas','Teclas Antighosting,Estructura Superior de Aluminio',20,99.0, 2),
+(6,'Mouse Gamer RGB 7B 7200DPI Blanco','Iluminación LED RGB,Sensibilidad Graduable:1200-1600-2400-3200-4800-7200 DPI',15, 39.90, 2),
+
+(7,'Mouse Logitech G G203 Lightsync','Con sensor óptico,Resolución de 8000dpi',50, 118.0, 3),
+(8,'Audífono Gamer Logitech G332 ','Auriculares giratorios de cuero sintético,Micrófono de pluma de 6 mm incorporado',20,179.0, 3),
+(9,'Mouse Logitech G502 Hero Gaming','Con sensor óptico,Resolución de 16000dpi',15, 219.00, 3),
+
+(10,'Monitor para juegos UltraGear™','Full HD IPS 1ms (GtG) de 27'' con compatibilidad con NVIDIA® G-SYNC®',50, 999.0, 4),
+(11,'Monitor OLED QHD','Gaming 27'' UltraGear™',20,969.0, 4),
+(12,'Pantalla Full HD de 21.45','AMD FreeSync™',15, 420.00, 4),
+
+(13,'Lenovo Tab P11 2da Gen (11”, MKT)','Pantalla 11,5" 2K (2000 x 1200), IPS, 400 nits, 10 points',50, 1599.0, 5),
+(14,'Lenovo Tab Extreme','Procesador MediaTek MT8798 (3,05 GHz )',20,4199.0, 5),
+(15,'Tab P11 (11, Android)','4 GB LPDDR4X-- (soldado)',15, 699.00, 5);
